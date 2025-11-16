@@ -1,0 +1,377 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "state_code": "DL",
+        "ST_NM": "Delhi",
+        "NAME": "Delhi"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [77.1025, 28.7041]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "state_code": "MH",
+        "ST_NM": "Maharashtra",
+        "NAME": "Maharashtra"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [75.7139, 19.7515]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "state_code": "KA",
+        "ST_NM": "Karnataka",
+        "NAME": "Karnataka"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [75.7139, 15.3173]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "state_code": "WB",
+        "ST_NM": "West Bengal",
+        "NAME": "West Bengal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [87.8550, 22.9868]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "state_code": "TN",
+        "ST_NM": "Tamil Nadu",
+        "NAME": "Tamil Nadu"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [78.6569, 11.1271]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "state_code": "UP",
+        "ST_NM": "Uttar Pradesh",
+        "NAME": "Uttar Pradesh"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [80.9462, 26.8467]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "state_code": "BR",
+        "ST_NM": "Bihar",
+        "NAME": "Bihar"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [85.3131, 25.0961]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "state_code": "MP",
+        "ST_NM": "Madhya Pradesh",
+        "NAME": "Madhya Pradesh"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [78.6569, 22.9734]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "state_code": "GJ",
+        "ST_NM": "Gujarat",
+        "NAME": "Gujarat"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [71.1924, 22.2587]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "state_code": "RJ",
+        "ST_NM": "Rajasthan",
+        "NAME": "Rajasthan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.2179, 27.0238]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "state_code": "AP",
+        "ST_NM": "Andhra Pradesh",
+        "NAME": "Andhra Pradesh"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [79.7400, 15.9129]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "state_code": "AS",
+        "ST_NM": "Assam",
+        "NAME": "Assam"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [92.9376, 26.2006]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "state_code": "CT",
+        "ST_NM": "Chhattisgarh",
+        "NAME": "Chhattisgarh"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [81.8661, 21.2787]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "state_code": "GA",
+        "ST_NM": "Goa",
+        "NAME": "Goa"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.1240, 15.2993]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "state_code": "HR",
+        "ST_NM": "Haryana",
+        "NAME": "Haryana"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [76.0856, 29.0588]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "state_code": "HP",
+        "ST_NM": "Himachal Pradesh",
+        "NAME": "Himachal Pradesh"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [77.1734, 31.1048]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "state_code": "JH",
+        "ST_NM": "Jharkhand",
+        "NAME": "Jharkhand"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [85.2799, 23.6102]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "state_code": "KL",
+        "ST_NM": "Kerala",
+        "NAME": "Kerala"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [76.2711, 10.8505]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "state_code": "OD",
+        "ST_NM": "Odisha",
+        "NAME": "Odisha"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [85.0985, 20.9517]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "state_code": "PB",
+        "ST_NM": "Punjab",
+        "NAME": "Punjab"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [75.3412, 31.1471]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "state_code": "SK",
+        "ST_NM": "Sikkim",
+        "NAME": "Sikkim"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [88.5122, 27.5330]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "state_code": "TG",
+        "ST_NM": "Telangana",
+        "NAME": "Telangana"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [79.0193, 18.1124]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "state_code": "TR",
+        "ST_NM": "Tripura",
+        "NAME": "Tripura"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [91.9882, 23.9408]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "state_code": "UT",
+        "ST_NM": "Uttarakhand",
+        "NAME": "Uttarakhand"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [79.0193, 30.0668]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "state_code": "AR",
+        "ST_NM": "Arunachal Pradesh",
+        "NAME": "Arunachal Pradesh"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [94.7278, 28.2180]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "state_code": "MN",
+        "ST_NM": "Manipur",
+        "NAME": "Manipur"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [93.9063, 24.6637]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "state_code": "ML",
+        "ST_NM": "Meghalaya",
+        "NAME": "Meghalaya"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [91.3662, 25.4670]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "state_code": "MZ",
+        "ST_NM": "Mizoram",
+        "NAME": "Mizoram"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [92.9376, 23.1645]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "state_code": "NL",
+        "ST_NM": "Nagaland",
+        "NAME": "Nagaland"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [94.5624, 26.1584]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "state_code": "JK",
+        "ST_NM": "Jammu & Kashmir",
+        "NAME": "Jammu & Kashmir"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [76.5762, 33.7782]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "state_code": "LA",
+        "ST_NM": "Ladakh",
+        "NAME": "Ladakh"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [77.5771, 34.1526]
+      }
+    }
+  ]
+}

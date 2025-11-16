@@ -1,0 +1,274 @@
+<!-- AquaSync Premium Logo Designs -->
+<svg width="0" height="0" style="position: absolute;">
+  <defs>
+    <!-- Neon Gradient -->
+    <linearGradient id="neonGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#06b6d4;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#14b8a6;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#3b82f6;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- Glow Filter -->
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+</svg>
+
+<!-- ========================================
+     LOGO 1: NEON WATER DROP
+     Primary logo with droplet icon
+     ======================================== -->
+<svg id="logo-water-drop" viewBox="0 0 200 60" xmlns="http://www.w3.org/2000/svg">
+  <!-- Water Drop Icon -->
+  <g transform="translate(10, 10)">
+    <!-- Outer glow -->
+    <path d="M20,8 C20,8 10,20 10,28 C10,34.627 14.477,40 20,40 C25.523,40 30,34.627 30,28 C30,20 20,8 20,8 Z" 
+          fill="none" 
+          stroke="url(#neonGradient)" 
+          stroke-width="2"
+          filter="url(#glow)"
+          opacity="0.6"/>
+    <!-- Main drop -->
+    <path d="M20,8 C20,8 10,20 10,28 C10,34.627 14.477,40 20,40 C25.523,40 30,34.627 30,28 C30,20 20,8 20,8 Z" 
+          fill="none" 
+          stroke="url(#neonGradient)" 
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"/>
+    <!-- Inner wave detail -->
+    <path d="M15,28 Q17.5,30 20,28 T25,28" 
+          fill="none" 
+          stroke="#06b6d4" 
+          stroke-width="1.5"
+          opacity="0.6"/>
+  </g>
+  
+  <!-- Text: AquaSync -->
+  <text x="55" y="38" 
+        font-family="Inter, sans-serif" 
+        font-size="24" 
+        font-weight="800" 
+        fill="url(#neonGradient)"
+        letter-spacing="0.5">AquaSync</text>
+</svg>
+
+<!-- ========================================
+     LOGO 2: WAVE + CIRCUIT HYBRID
+     Nature meets technology
+     ======================================== -->
+<svg id="logo-wave-circuit" viewBox="0 0 200 60" xmlns="http://www.w3.org/2000/svg">
+  <!-- Hybrid Icon -->
+  <g transform="translate(10, 20)">
+    <!-- Left side: Natural wave -->
+    <path d="M0,10 Q5,5 10,10 T20,10" 
+          fill="none" 
+          stroke="url(#neonGradient)" 
+          stroke-width="3"
+          stroke-linecap="round"/>
+    <!-- Transition -->
+    <circle cx="20" cy="10" r="2" fill="#06b6d4"/>
+    <!-- Right side: Circuit traces -->
+    <path d="M20,10 L25,10 L25,15 L30,15 M25,15 L25,5 L30,5" 
+          fill="none" 
+          stroke="url(#neonGradient)" 
+          stroke-width="2"
+          stroke-linecap="round"/>
+    <circle cx="30" cy="5" r="1.5" fill="#3b82f6"/>
+    <circle cx="30" cy="15" r="1.5" fill="#14b8a6"/>
+  </g>
+  
+  <!-- Text -->
+  <text x="55" y="38" 
+        font-family="Inter, sans-serif" 
+        font-size="24" 
+        font-weight="800" 
+        fill="url(#neonGradient)">AquaSync</text>
+</svg>
+
+<!-- ========================================
+     LOGO 3: DELTA SYMBOL
+     Mathematical/scientific aesthetic
+     ======================================== -->
+<svg id="logo-delta" viewBox="0 0 200 60" xmlns="http://www.w3.org/2000/svg">
+  <!-- Delta Icon -->
+  <g transform="translate(10, 10)">
+    <!-- Outer ripple rings -->
+    <circle cx="20" cy="20" r="18" 
+            fill="none" 
+            stroke="#06b6d4" 
+            stroke-width="0.5" 
+            opacity="0.3"/>
+    <circle cx="20" cy="20" r="14" 
+            fill="none" 
+            stroke="#14b8a6" 
+            stroke-width="0.5" 
+            opacity="0.4"/>
+    <!-- Delta triangle -->
+    <path d="M20,10 L28,28 L12,28 Z" 
+          fill="none" 
+          stroke="url(#neonGradient)" 
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          filter="url(#glow)"/>
+    <!-- Center dot -->
+    <circle cx="20" cy="22" r="2" fill="#06b6d4"/>
+  </g>
+  
+  <!-- Text -->
+  <text x="55" y="38" 
+        font-family="Inter, sans-serif" 
+        font-size="24" 
+        font-weight="800" 
+        fill="url(#neonGradient)">AquaSync</text>
+</svg>
+
+<!-- ========================================
+     LOGO 4: MINIMAL FUTURISTIC "A"
+     Letter-based mark
+     ======================================== -->
+<svg id="logo-letter-a" viewBox="0 0 200 60" xmlns="http://www.w3.org/2000/svg">
+  <!-- "A" Icon -->
+  <g transform="translate(10, 10)">
+    <!-- Outer glow -->
+    <path d="M20,10 L10,35 M20,10 L30,35 M13,27 L27,27" 
+          stroke="url(#neonGradient)" 
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          filter="url(#glow)"
+          opacity="0.5"/>
+    <!-- Main letter -->
+    <path d="M20,10 L10,35 M20,10 L30,35 M13,27 L27,27" 
+          stroke="url(#neonGradient)" 
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          fill="none"/>
+    <!-- Water droplet in negative space -->
+    <ellipse cx="20" cy="20" rx="3" ry="4" 
+             fill="#06b6d4" 
+             opacity="0.6"/>
+  </g>
+  
+  <!-- Text -->
+  <text x="55" y="38" 
+        font-family="Inter, sans-serif" 
+        font-size="24" 
+        font-weight="800" 
+        fill="url(#neonGradient)">AquaSync</text>
+</svg>
+
+<!-- ========================================
+     LOGO 5: AQUA RING WITH GLOWING CORE
+     Radar/sonar aesthetic
+     ======================================== -->
+<svg id="logo-ring" viewBox="0 0 200 60" xmlns="http://www.w3.org/2000/svg">
+  <!-- Ring Icon -->
+  <g transform="translate(10, 10)">
+    <!-- Outer rings (radar pulses) -->
+    <circle cx="20" cy="20" r="16" 
+            fill="none" 
+            stroke="#06b6d4" 
+            stroke-width="1" 
+            opacity="0.2"/>
+    <circle cx="20" cy="20" r="13" 
+            fill="none" 
+            stroke="#14b8a6" 
+            stroke-width="1" 
+            opacity="0.3"/>
+    <circle cx="20" cy="20" r="10" 
+            fill="none" 
+            stroke="#3b82f6" 
+            stroke-width="1.5" 
+            opacity="0.5"/>
+    <!-- Core circle with glow -->
+    <circle cx="20" cy="20" r="6" 
+            fill="url(#neonGradient)" 
+            filter="url(#glow)"/>
+    <!-- Inner white core -->
+    <circle cx="20" cy="20" r="3" 
+            fill="white" 
+            opacity="0.9"/>
+  </g>
+  
+  <!-- Text -->
+  <text x="55" y="38" 
+        font-family="Inter, sans-serif" 
+        font-size="24" 
+        font-weight="800" 
+        fill="url(#neonGradient)">AquaSync</text>
+</svg>
+
+<!-- ========================================
+     ICON ONLY (For Favicon/Avatar)
+     ======================================== -->
+<svg id="logo-icon-only" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="40" fill="#060a12" rx="8"/>
+  <!-- Water drop centered -->
+  <path d="M20,8 C20,8 13,17 13,23 C13,27.418 16.134,31 20,31 C23.866,31 27,27.418 27,23 C27,17 20,8 20,8 Z" 
+        fill="none" 
+        stroke="url(#neonGradient)" 
+        stroke-width="2"
+        filter="url(#glow)"/>
+  <path d="M17,23 Q18.5,24.5 20,23 T23,23" 
+        fill="none" 
+        stroke="#06b6d4" 
+        stroke-width="1.5"
+        opacity="0.6"/>
+</svg>
+
+<!-- ========================================
+     HORIZONTAL LAYOUT (For Headers)
+     ======================================== -->
+<svg id="logo-horizontal" viewBox="0 0 300 50" xmlns="http://www.w3.org/2000/svg">
+  <!-- Icon -->
+  <g transform="translate(5, 5)">
+    <path d="M20,8 C20,8 10,20 10,28 C10,34.627 14.477,40 20,40 C25.523,40 30,34.627 30,28 C30,20 20,8 20,8 Z" 
+          fill="none" 
+          stroke="url(#neonGradient)" 
+          stroke-width="2.5"/>
+    <path d="M15,28 Q17.5,30 20,28 T25,28" 
+          fill="none" 
+          stroke="#06b6d4" 
+          stroke-width="1.5"
+          opacity="0.6"/>
+  </g>
+  
+  <!-- Text -->
+  <text x="55" y="35" 
+        font-family="Inter, sans-serif" 
+        font-size="28" 
+        font-weight="800" 
+        fill="url(#neonGradient)">AquaSync</text>
+  
+  <!-- Tagline -->
+  <text x="55" y="48" 
+        font-family="Inter, sans-serif" 
+        font-size="10" 
+        font-weight="500" 
+        fill="#64748b"
+        letter-spacing="1">REAL-TIME WATER MONITORING</text>
+</svg>
+
+<!-- ========================================
+     USAGE INSTRUCTIONS:
+     
+     1. Copy specific logo SVG to use
+     2. Set width/height as needed (maintains aspect ratio)
+     3. Replace IDs if using multiple on same page
+     4. For best quality, use as inline SVG or .svg file
+     5. PNG exports: Use 512x512 minimum for raster versions
+     
+     Recommended uses:
+     - logo-water-drop: Primary brand logo
+     - logo-icon-only: Favicon, social media avatar
+     - logo-horizontal: Website header
+     - logo-ring: Loading indicator
+     - logo-delta: Scientific/data contexts
+     ======================================== -->

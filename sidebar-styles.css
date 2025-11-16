@@ -1,0 +1,520 @@
+/* ========================================
+   SIDEBAR & MAP SYNC STYLES
+   Visual polish for state cards, search,
+   and interaction feedback
+   ======================================== */
+
+/* ========================================
+   STATE CARDS
+   ======================================== */
+
+.state-card {
+  background: var(--card-bg, #1a1f2e);
+  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  outline: none;
+  position: relative;
+}
+
+.state-card:hover {
+  background: var(--card-hover-bg, rgba(6, 182, 212, 0.08));
+  border-color: rgba(6, 182, 212, 0.3);
+  transform: translateX(4px);
+  box-shadow: 0 4px 20px rgba(6, 182, 212, 0.12);
+}
+
+.state-card.active {
+  background: rgba(6, 182, 212, 0.15);
+  border-color: #06b6d4;
+  box-shadow: 0 0 0 2px rgba(6, 182, 212, 0.2);
+}
+
+.state-card.match {
+  outline: 2px solid rgba(6, 182, 212, 0.4);
+  outline-offset: 2px;
+  animation: matchPulse 0.6s ease-out;
+}
+
+.state-card:focus-visible {
+  outline: 2px solid #06b6d4;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(6, 182, 212, 0.2);
+}
+
+.state-card.pulse {
+  animation: cardPulse 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Enhanced pulse animation */
+.state-card.pulse,
+.region-item.pulse {
+  animation: pulse-anim 0.7s ease;
+}
+
+@keyframes pulse-anim {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  }
+  40% {
+    transform: scale(1.02);
+    box-shadow: 0 10px 30px rgba(8, 160, 216, 0.08);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: none;
+  }
+}
+
+@keyframes cardPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(6, 182, 212, 0.4);
+  }
+  50% {
+    transform: scale(1.03);
+    box-shadow: 0 0 0 8px rgba(6, 182, 212, 0);
+  }
+}
+
+@keyframes matchPulse {
+  0% {
+    outline-color: rgba(6, 182, 212, 0);
+  }
+  50% {
+    outline-color: rgba(6, 182, 212, 0.6);
+  }
+  100% {
+    outline-color: rgba(6, 182, 212, 0.4);
+  }
+}
+
+/* ========================================
+   CARD LAYOUT
+   ======================================== */
+
+.state-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.state-card-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary, #e2e8f0);
+  letter-spacing: 0.01em;
+}
+
+.state-card-body {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.state-card-pollution {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pollution-value {
+  font-size: 24px;
+  font-weight: 700;
+  color: #ef4444;
+  letter-spacing: -0.02em;
+}
+
+.pollution-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-muted, #94a3b8);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ========================================
+   STATUS BADGES
+   ======================================== */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: all 0.2s ease;
+}
+
+.badge.safe {
+  background: rgba(16, 185, 129, 0.15);
+  color: #10b981;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.badge.caution {
+  background: rgba(245, 158, 11, 0.15);
+  color: #f59e0b;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.badge.critical {
+  background: rgba(239, 68, 68, 0.15);
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  animation: criticalBadgePulse 2s ease-in-out infinite;
+}
+
+@keyframes criticalBadgePulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgba(239, 68, 68, 0);
+  }
+}
+
+/* ========================================
+   TOAST NOTIFICATIONS
+   ======================================== */
+
+/* Toast container for stacked notifications */
+.toast-container {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Individual toast styles */
+.toast {
+  background: rgba(0, 0, 0, 0.7);
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 10px;
+  transform: translateY(8px);
+  opacity: 0;
+  transition: all 0.28s ease;
+  font-weight: 600;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+  z-index: 10000;
+  pointer-events: none;
+}
+
+.toast.visible,
+.toast.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.toast-info {
+  border-left: 4px solid #06b6d4;
+  background: linear-gradient(135deg, rgba(6, 182, 212, 0.1) 0%, #1a1f2e 100%);
+}
+
+.toast-success {
+  border-left: 4px solid #10b981;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, #1a1f2e 100%);
+}
+
+.toast-warning {
+  border-left: 4px solid #f59e0b;
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.1) 0%, #1a1f2e 100%);
+}
+
+.toast-danger {
+  border-left: 4px solid #ef4444;
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.1) 0%, #1a1f2e 100%);
+}
+
+/* ========================================
+   SEARCH ENHANCEMENTS
+   ======================================== */
+
+#searchInput,
+.search-input {
+  min-width: 260px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  padding: 8px 10px;
+  background: rgba(255, 255, 255, 0.02);
+  color: inherit;
+}
+
+#searchInput::-webkit-calendar-picker-indicator,
+.search-input::-webkit-calendar-picker-indicator {
+  filter: invert(0.8);
+  cursor: pointer;
+}
+
+/* Datalist dropdown styling */
+datalist {
+  position: absolute;
+  background: #1a1f2e;
+  border: 1px solid rgba(6, 182, 212, 0.3);
+  border-radius: 8px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+datalist option {
+  padding: 8px 12px;
+  cursor: pointer;
+  color: #e2e8f0;
+}
+
+datalist option:hover {
+  background: rgba(6, 182, 212, 0.1);
+}
+
+.state-card[style*="display: none"] {
+  display: none !important;
+}
+
+.no-results {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text-muted, #94a3b8);
+}
+
+/* ========================================
+   FOCUS VISIBLE (Keyboard Navigation)
+   ======================================== */
+
+*:focus-visible {
+  outline: 2px solid #06b6d4;
+  outline-offset: 2px;
+}
+
+button:focus-visible {
+  box-shadow: 0 0 0 4px rgba(6, 182, 212, 0.2);
+}
+
+/* ========================================
+   DROPDOWN ENHANCEMENTS
+   ======================================== */
+
+#stateSelect,
+#regionSelect,
+.state-select {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  border-radius: 8px;
+  padding: 8px;
+  color: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  width: 100%;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+#stateSelect:hover,
+#regionSelect:hover {
+  border-color: #06b6d4;
+  background: rgba(6, 182, 212, 0.05);
+}
+
+#stateSelect:focus,
+#regionSelect:focus {
+  border-color: #06b6d4;
+  box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.15);
+}
+
+#stateSelect option,
+#regionSelect option {
+  background: #1a1f2e;
+  color: #e2e8f0;
+  padding: 8px;
+}
+
+/* ========================================
+   BUTTON STATES
+   ======================================== */
+
+.btn-disabled,
+button[disabled],
+.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+  transform: none;
+  filter: grayscale(0.1);
+  cursor: not-allowed;
+}
+
+/* Large Export Button */
+.btn-export-large {
+  width: 100%;
+  padding: 14px 20px;
+  font-size: 16px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.btn-export-large .btn-icon {
+  width: 20px;
+  height: 20px;
+}
+
+/* ========================================
+   ACTION BUTTONS
+   ======================================== */
+
+#spikeBtn,
+#purifyBtn,
+#spikeState,
+#purifyState,
+#detailSpike,
+#detailPurify {
+  position: relative;
+  overflow: hidden;
+}
+
+#spikeBtn::before,
+#spikeState::before,
+#detailSpike::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(239, 68, 68, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.4s ease, height 0.4s ease;
+}
+
+#spikeBtn:active::before,
+#spikeState:active::before,
+#detailSpike:active::before {
+  width: 200px;
+  height: 200px;
+}
+
+#purifyBtn::before,
+#purifyState::before,
+#detailPurify::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(16, 185, 129, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.4s ease, height 0.4s ease;
+}
+
+#purifyBtn:active::before,
+#purifyState:active::before,
+#detailPurify:active::before {
+  width: 200px;
+  height: 200px;
+}
+
+/* ========================================
+   MOBILE RESPONSIVE
+   ======================================== */
+
+@media (max-width: 768px) {
+  .toast {
+    bottom: 20px;
+    right: 20px;
+    left: 20px;
+    min-width: auto;
+    max-width: none;
+  }
+  
+  .state-card {
+    padding: 12px 14px;
+  }
+  
+  .state-card-name {
+    font-size: 13px;
+  }
+  
+  .pollution-value {
+    font-size: 20px;
+  }
+}
+
+/* ========================================
+   ACCESSIBILITY
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .state-card,
+  .toast,
+  .badge,
+  #stateSelect,
+  #regionSelect {
+    transition: none;
+    animation: none;
+  }
+  
+  .state-card.pulse {
+    animation: none;
+    transform: scale(1);
+  }
+}
+
+/* ========================================
+   LIGHT THEME SUPPORT
+   ======================================== */
+
+[data-theme="light"] .state-card {
+  background: #ffffff;
+  border-color: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="light"] .state-card:hover {
+  background: rgba(6, 182, 212, 0.06);
+  border-color: rgba(6, 182, 212, 0.4);
+}
+
+[data-theme="light"] .state-card.active {
+  background: rgba(6, 182, 212, 0.12);
+}
+
+[data-theme="light"] .state-card-name {
+  color: #1e293b;
+}
+
+[data-theme="light"] .pollution-label {
+  color: #64748b;
+}
+
+[data-theme="light"] .toast {
+  background: #ffffff;
+  border-color: rgba(0, 0, 0, 0.1);
+  color: #1e293b;
+}
+
+[data-theme="light"] #stateSelect,
+[data-theme="light"] #regionSelect {
+  background: #ffffff;
+  color: #1e293b;
+}
+
+[data-theme="light"] #stateSelect option,
+[data-theme="light"] #regionSelect option {
+  background: #ffffff;
+  color: #1e293b;
+}

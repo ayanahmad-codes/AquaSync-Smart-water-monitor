@@ -1,0 +1,678 @@
+/* ========================================
+   AQUASYNC ULTRA-PREMIUM ANIMATIONS
+   Cinematic Netflix/Amazon-level motion design
+   GPU-accelerated transforms only
+   ======================================== */
+
+/* ========================================
+   ANIMATION CONFIGURATION
+   ======================================== */
+
+:root {
+  /* Durations */
+  --anim-instant: 100ms;
+  --anim-fast: 200ms;
+  --anim-normal: 350ms;
+  --anim-slow: 500ms;
+  --anim-slower: 750ms;
+  --anim-slowest: 1000ms;
+  
+  /* Easing Curves - Premium Motion */
+  --ease-smooth: cubic-bezier(0.2, 0.9, 0.3, 1);
+  --ease-spring: cubic-bezier(0.16, 0.9, 0.32, 1.15);
+  --ease-elastic: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-back: cubic-bezier(0.68, -0.6, 0.32, 1.6);
+  
+  /* Shadow Bloom Effect */
+  --bloom-sm: 0 0 10px rgba(6, 182, 212, 0.3);
+  --bloom-md: 0 0 20px rgba(6, 182, 212, 0.4);
+  --bloom-lg: 0 0 40px rgba(6, 182, 212, 0.5);
+  --bloom-danger: 0 0 30px rgba(239, 68, 68, 0.6);
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ========================================
+   1. CARD ANIMATIONS
+   ======================================== */
+
+/* 3D Tilt on Hover - GPU Accelerated */
+.region-card {
+  transition: transform var(--anim-normal) var(--ease-smooth),
+              box-shadow var(--anim-normal) var(--ease-smooth);
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+
+.region-card:hover {
+  transform: translateY(-12px) rotateX(2deg) scale(1.02);
+  box-shadow: 
+    0 20px 50px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(6, 182, 212, 0.2),
+    var(--bloom-md);
+}
+
+/* Card Tilt Effect - Add to JS for mouse tracking */
+.region-card.tilt-active {
+  transition: transform 150ms ease-out;
+}
+
+/* Data Update Pulse Glow */
+@keyframes pulse-update {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  }
+  30% {
+    transform: scale(0.98);
+    box-shadow: 
+      0 4px 16px rgba(0, 0, 0, 0.4),
+      0 0 0 0 rgba(6, 182, 212, 0.7);
+  }
+  50% {
+    transform: scale(1.02);
+    box-shadow: 
+      0 8px 24px rgba(0, 0, 0, 0.5),
+      0 0 0 8px rgba(6, 182, 212, 0);
+  }
+  70% {
+    transform: scale(1.01);
+    box-shadow: 
+      0 8px 24px rgba(0, 0, 0, 0.5),
+      0 0 0 16px rgba(6, 182, 212, 0);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  }
+}
+
+.region-card.pulse-update {
+  animation: pulse-update 800ms var(--ease-smooth);
+}
+
+/* Shrink-Expand on Data Change */
+@keyframes shrink-expand {
+  0% { transform: scale(1); }
+  40% { transform: scale(0.96); }
+  60% { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+
+.region-card.data-change {
+  animation: shrink-expand 600ms var(--ease-elastic);
+}
+
+/* ========================================
+   2. STATUS BADGE ANIMATIONS
+   ======================================== */
+
+/* Neon Flash on Risk Level Change */
+@keyframes neon-flash {
+  0%, 100% {
+    opacity: 1;
+    filter: brightness(1);
+    box-shadow: 0 0 0 rgba(239, 68, 68, 0);
+  }
+  10% {
+    opacity: 0.7;
+    filter: brightness(2);
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.8);
+  }
+  20% {
+    opacity: 1;
+    filter: brightness(1.5);
+    box-shadow: 0 0 15px rgba(239, 68, 68, 0.6);
+  }
+  30% {
+    opacity: 0.9;
+    filter: brightness(2.2);
+    box-shadow: 0 0 25px rgba(239, 68, 68, 1);
+  }
+  50% {
+    opacity: 1;
+    filter: brightness(1);
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.4);
+  }
+}
+
+.status-badge.flash-danger {
+  animation: neon-flash 1200ms var(--ease-smooth);
+}
+
+@keyframes neon-flash-caution {
+  0%, 100% {
+    opacity: 1;
+    filter: brightness(1);
+    box-shadow: 0 0 0 rgba(245, 158, 11, 0);
+  }
+  20% {
+    opacity: 0.8;
+    filter: brightness(2);
+    box-shadow: 0 0 20px rgba(245, 158, 11, 0.8);
+  }
+  50% {
+    opacity: 1;
+    filter: brightness(1.5);
+    box-shadow: 0 0 15px rgba(245, 158, 11, 0.5);
+  }
+}
+
+.status-badge.flash-caution {
+  animation: neon-flash-caution 1000ms var(--ease-smooth);
+}
+
+@keyframes neon-flash-safe {
+  0%, 100% {
+    opacity: 1;
+    filter: brightness(1);
+  }
+  50% {
+    opacity: 1;
+    filter: brightness(1.3);
+    box-shadow: 0 0 15px rgba(16, 185, 129, 0.6);
+  }
+}
+
+.status-badge.flash-safe {
+  animation: neon-flash-safe 800ms var(--ease-smooth);
+}
+
+/* Continuous Badge Pulse for Critical */
+@keyframes badge-pulse-critical {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.05);
+  }
+}
+
+.status-badge.status-danger {
+  animation: badge-pulse-critical 2s ease-in-out infinite;
+}
+
+/* ========================================
+   3. DETAIL PANEL ANIMATIONS
+   ======================================== */
+
+/* Slide In from Right with Spring */
+@keyframes slide-in-spring {
+  0% {
+    opacity: 0;
+    transform: translateX(100%) scale(0.9);
+  }
+  60% {
+    opacity: 1;
+    transform: translateX(-5%) scale(1.01);
+  }
+  80% {
+    transform: translateX(2%) scale(0.99);
+  }
+  100% {
+    transform: translateX(0) scale(1);
+  }
+}
+
+.detail-panel.slide-in {
+  animation: slide-in-spring 700ms var(--ease-spring);
+}
+
+/* Slide Out to Right */
+@keyframes slide-out-spring {
+  0% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(100%) scale(0.95);
+  }
+}
+
+.detail-panel.slide-out {
+  animation: slide-out-spring 400ms var(--ease-smooth);
+}
+
+/* ========================================
+   4. ALERT BANNER ANIMATIONS
+   ======================================== */
+
+/* Spring Drop with 60% Overshoot */
+@keyframes alert-spring-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-120%) scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(10%) scale(1.05);
+  }
+  70% {
+    transform: translateY(-5%) scale(0.98);
+  }
+  85% {
+    transform: translateY(2%) scale(1.01);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+.alert-banner.show {
+  animation: alert-spring-drop 900ms var(--ease-spring);
+}
+
+/* Alert Shake Effect */
+@keyframes alert-shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-4px); }
+  20%, 40%, 60%, 80% { transform: translateX(4px); }
+}
+
+.alert-banner.shake {
+  animation: alert-shake 600ms var(--ease-smooth);
+}
+
+/* ========================================
+   5. BUTTON RIPPLE EFFECT
+   ======================================== */
+
+/* Ripple Container (add dynamically via JS) */
+.btn-ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0) 70%);
+  transform: scale(0);
+  pointer-events: none;
+}
+
+@keyframes ripple-expand {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+.btn-ripple.active {
+  animation: ripple-expand 600ms var(--ease-out-expo);
+}
+
+/* Button Press Effect */
+.btn:active {
+  transform: scale(0.96);
+  transition: transform 100ms var(--ease-smooth);
+}
+
+.btn.pressed {
+  animation: button-press 200ms var(--ease-smooth);
+}
+
+@keyframes button-press {
+  0% { transform: scale(1); }
+  50% { transform: scale(0.96); }
+  100% { transform: scale(1); }
+}
+
+/* ========================================
+   6. PROGRESS BAR ANIMATIONS
+   ======================================== */
+
+/* Elastic Ease-Out with Overshoot */
+.progress-fill {
+  transition: width var(--anim-slower) var(--ease-elastic);
+}
+
+/* Progress Bar Shimmer */
+@keyframes progress-shimmer {
+  0% {
+    transform: translateX(-100%) skewX(-15deg);
+  }
+  100% {
+    transform: translateX(200%) skewX(-15deg);
+  }
+}
+
+.progress-glow {
+  animation: progress-shimmer 2.5s ease-in-out infinite;
+}
+
+/* Progress Fill Pulse */
+@keyframes progress-pulse {
+  0%, 100% {
+    box-shadow: 0 0 8px rgba(16, 185, 129, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 16px rgba(16, 185, 129, 0.8);
+  }
+}
+
+.progress-fill.active {
+  animation: progress-pulse 2s ease-in-out infinite;
+}
+
+/* ========================================
+   7. SPARKLINE CHART ANIMATIONS
+   ======================================== */
+
+/* Animated Stroke Reveal */
+.sparkline-path {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: draw-line 1500ms var(--ease-out-expo) forwards;
+}
+
+@keyframes draw-line {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Sparkline Area Fade In */
+.sparkline-area {
+  opacity: 0;
+  animation: fade-in-area 1000ms var(--ease-smooth) 300ms forwards;
+}
+
+@keyframes fade-in-area {
+  to {
+    opacity: 0.2;
+  }
+}
+
+/* Sparkline Dot Pop In */
+.sparkline-dot {
+  opacity: 0;
+  transform: scale(0);
+  animation: dot-pop 400ms var(--ease-spring) forwards;
+}
+
+.sparkline-dot:nth-child(1) { animation-delay: 1200ms; }
+.sparkline-dot:nth-child(2) { animation-delay: 1300ms; }
+.sparkline-dot:nth-child(3) { animation-delay: 1400ms; }
+
+@keyframes dot-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ========================================
+   8. LOGO ANIMATIONS
+   ======================================== */
+
+/* Logo Pulse Glow */
+@keyframes logo-pulse-glow {
+  0%, 100% {
+    filter: drop-shadow(0 0 4px rgba(6, 182, 212, 0.4));
+  }
+  50% {
+    filter: drop-shadow(0 0 12px rgba(6, 182, 212, 0.8));
+  }
+}
+
+.logo svg {
+  animation: logo-pulse-glow 3s ease-in-out infinite;
+}
+
+/* Logo Rotate on Load */
+@keyframes logo-spin-in {
+  0% {
+    opacity: 0;
+    transform: rotate(-180deg) scale(0.5);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(0) scale(1);
+  }
+}
+
+.logo.init {
+  animation: logo-spin-in 1000ms var(--ease-spring);
+}
+
+/* ========================================
+   9. REGION LIST ITEM ANIMATIONS
+   ======================================== */
+
+/* Slide In from Left (Staggered) */
+@keyframes slide-in-left {
+  0% {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.region-list li {
+  opacity: 0;
+  animation: slide-in-left 500ms var(--ease-smooth) forwards;
+}
+
+.region-list li:nth-child(1) { animation-delay: 100ms; }
+.region-list li:nth-child(2) { animation-delay: 200ms; }
+.region-list li:nth-child(3) { animation-delay: 300ms; }
+.region-list li:nth-child(4) { animation-delay: 400ms; }
+
+/* Active Item Neon Highlight */
+@keyframes active-highlight {
+  0% {
+    border-color: rgba(6, 182, 212, 0);
+    box-shadow: 0 0 0 rgba(6, 182, 212, 0);
+  }
+  100% {
+    border-color: rgba(6, 182, 212, 0.5);
+    box-shadow: 0 0 20px rgba(6, 182, 212, 0.3);
+  }
+}
+
+.region-list li.active {
+  animation: active-highlight 400ms var(--ease-smooth) forwards;
+}
+
+/* ========================================
+   10. LOADING & SKELETON ANIMATIONS
+   ======================================== */
+
+/* Skeleton Shimmer */
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: -468px 0;
+  }
+  100% {
+    background-position: 468px 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.02) 0%,
+    rgba(255, 255, 255, 0.08) 50%,
+    rgba(255, 255, 255, 0.02) 100%
+  );
+  background-size: 468px 100%;
+  animation: skeleton-shimmer 1.5s ease-in-out infinite;
+}
+
+/* Spinner Animation */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spinner {
+  animation: spin 1000ms linear infinite;
+}
+
+/* ========================================
+   11. METRIC VALUE ANIMATIONS
+   ======================================== */
+
+/* Counter Animation (add via JS) */
+.metric-value.counting {
+  animation: value-bounce 400ms var(--ease-bounce);
+}
+
+@keyframes value-bounce {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.15); }
+  70% { transform: scale(0.95); }
+  100% { transform: scale(1); }
+}
+
+/* Metric Card Highlight */
+@keyframes metric-highlight {
+  0%, 100% {
+    background: var(--surface-elevated);
+  }
+  50% {
+    background: rgba(6, 182, 212, 0.1);
+  }
+}
+
+.metric-card.highlight {
+  animation: metric-highlight 800ms var(--ease-smooth);
+}
+
+/* ========================================
+   12. PAGE LOAD ANIMATIONS
+   ======================================== */
+
+/* Fade In on Load */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+body.loaded {
+  animation: fade-in 600ms var(--ease-smooth);
+}
+
+/* Content Reveal (Stagger Children) */
+.dashboard > * {
+  opacity: 0;
+  animation: fade-in 600ms var(--ease-smooth) forwards;
+}
+
+.dashboard > .sidebar { animation-delay: 100ms; }
+.dashboard > .content { animation-delay: 200ms; }
+.dashboard > .detail-panel { animation-delay: 300ms; }
+
+/* ========================================
+   13. HOVER MICRO-INTERACTIONS
+   ======================================== */
+
+/* Icon Bounce on Hover */
+.btn:hover .btn-icon {
+  animation: icon-bounce 500ms var(--ease-bounce);
+}
+
+@keyframes icon-bounce {
+  0%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-4px); }
+  50% { transform: translateY(-2px); }
+  70% { transform: translateY(-3px); }
+}
+
+/* Scale on Hover */
+.hover-scale {
+  transition: transform var(--anim-fast) var(--ease-smooth);
+}
+
+.hover-scale:hover {
+  transform: scale(1.05);
+}
+
+/* Glow on Hover */
+.hover-glow {
+  transition: box-shadow var(--anim-normal) var(--ease-smooth);
+}
+
+.hover-glow:hover {
+  box-shadow: var(--bloom-md);
+}
+
+/* ========================================
+   14. NEON BORDER ANIMATIONS
+   ======================================== */
+
+/* Animated Neon Border */
+@keyframes neon-border {
+  0%, 100% {
+    border-color: rgba(6, 182, 212, 0.3);
+    box-shadow: 
+      inset 0 0 10px rgba(6, 182, 212, 0.1),
+      0 0 10px rgba(6, 182, 212, 0.2);
+  }
+  50% {
+    border-color: rgba(6, 182, 212, 0.8);
+    box-shadow: 
+      inset 0 0 20px rgba(6, 182, 212, 0.3),
+      0 0 20px rgba(6, 182, 212, 0.5);
+  }
+}
+
+.neon-border-animated {
+  animation: neon-border 3s ease-in-out infinite;
+}
+
+/* ========================================
+   JAVASCRIPT TRIGGER CLASSES
+   Add/remove these classes via JS for animations:
+   
+   - .pulse-update → Card data update
+   - .data-change → Shrink-expand effect
+   - .flash-danger / .flash-caution / .flash-safe → Badge status change
+   - .slide-in / .slide-out → Panel transitions
+   - .show / .shake → Alert banner
+   - .active (on .btn-ripple) → Ripple effect
+   - .pressed → Button press
+   - .counting → Value change animation
+   - .highlight → Metric highlight
+   - .tilt-active → Enable 3D tilt
+   
+   ======================================== */
+
+/* ========================================
+   PERFORMANCE OPTIMIZATION NOTES:
+   
+   1. Use transform & opacity only (GPU-accelerated)
+   2. Avoid animating: width, height, top, left, margin
+   3. Use will-change sparingly:
+      .animating-element { will-change: transform, opacity; }
+      Remove after animation completes
+   4. Use requestAnimationFrame for JS animations
+   5. Debounce scroll/resize handlers
+   6. Use CSS containment: contain: layout style paint;
+   7. Reduce motion for accessibility
+   
+   ======================================== */

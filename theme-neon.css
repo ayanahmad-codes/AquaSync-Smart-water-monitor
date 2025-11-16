@@ -1,0 +1,560 @@
+/* ========================================
+   AQUASYNC DARK NEON THEME SYSTEM
+   Ultra-premium visual identity
+   Futuristic cyberpunk aesthetic
+   ======================================== */
+
+/* ========================================
+   COLOR SYSTEM - CSS VARIABLES
+   ======================================== */
+
+:root {
+  /* ===== BACKGROUND LAYERS ===== */
+  --bg-primary: #060a12;
+  --bg-secondary: #0a0f1a;
+  --bg-tertiary: #0f1419;
+  --bg-alt: #141922;
+  
+  /* ===== SURFACE LAYERS ===== */
+  --surface: rgba(255, 255, 255, 0.02);
+  --surface-elevated: rgba(255, 255, 255, 0.04);
+  --surface-hover: rgba(255, 255, 255, 0.06);
+  
+  /* ===== PANELS & CARDS ===== */
+  --panel: rgba(15, 20, 25, 0.8);
+  --panel-glass: rgba(255, 255, 255, 0.03);
+  --panel-border: rgba(6, 182, 212, 0.1);
+  
+  /* ===== NEON ACCENT COLORS ===== */
+  --accent-cyan: #06b6d4;
+  --accent-teal: #14b8a6;
+  --accent-blue: #3b82f6;
+  --accent-purple: #8b5cf6;
+  
+  /* Primary Neon Gradient */
+  --neon-gradient: linear-gradient(135deg, #06b6d4 0%, #14b8a6 50%, #3b82f6 100%);
+  --neon-gradient-vertical: linear-gradient(180deg, #06b6d4 0%, #3b82f6 100%);
+  
+  /* ===== NEON GLOW EFFECTS ===== */
+  --neon-glow-sm: 0 0 10px rgba(6, 182, 212, 0.4);
+  --neon-glow-md: 0 0 20px rgba(6, 182, 212, 0.5);
+  --neon-glow-lg: 0 0 40px rgba(6, 182, 212, 0.6);
+  --neon-glow-xl: 0 0 60px rgba(6, 182, 212, 0.7);
+  
+  /* Colored Glows */
+  --glow-cyan: 0 0 30px rgba(6, 182, 212, 0.6);
+  --glow-teal: 0 0 30px rgba(20, 184, 166, 0.6);
+  --glow-blue: 0 0 30px rgba(59, 130, 246, 0.6);
+  --glow-purple: 0 0 30px rgba(139, 92, 246, 0.6);
+  --glow-danger: 0 0 30px rgba(239, 68, 68, 0.7);
+  --glow-caution: 0 0 30px rgba(245, 158, 11, 0.6);
+  --glow-safe: 0 0 30px rgba(16, 185, 129, 0.6);
+  
+  /* ===== STATUS COLORS (NEON) ===== */
+  --status-safe: #10b981;
+  --status-safe-glow: rgba(16, 185, 129, 0.3);
+  
+  --status-caution: #f59e0b;
+  --status-caution-glow: rgba(245, 158, 11, 0.3);
+  
+  --status-danger: #ef4444;
+  --status-danger-glow: rgba(239, 68, 68, 0.3);
+  
+  --status-info: #3b82f6;
+  --status-info-glow: rgba(59, 130, 246, 0.3);
+  
+  /* ===== TEXT COLORS ===== */
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-tertiary: #94a3b8;
+  --text-muted: #64748b;
+  --text-disabled: #475569;
+  --text-inverse: #0f172a;
+  
+  /* Neon Text */
+  --text-neon: #06b6d4;
+  --text-neon-bright: #22d3ee;
+  
+  /* ===== BORDER COLORS ===== */
+  --border-subtle: rgba(255, 255, 255, 0.04);
+  --border-default: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.12);
+  --border-neon: rgba(6, 182, 212, 0.4);
+  --border-neon-bright: rgba(6, 182, 212, 0.8);
+  
+  /* ===== GLASSMORPHISM ===== */
+  --glass-bg: rgba(15, 20, 25, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-blur: blur(12px);
+  --glass-blur-strong: blur(20px);
+  
+  /* ===== SHADOW SYSTEM ===== */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.6);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.7);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.8);
+  --shadow-xl: 0 16px 64px rgba(0, 0, 0, 0.9);
+  --shadow-2xl: 0 24px 96px rgba(0, 0, 0, 0.95);
+  
+  /* Neon Shadows */
+  --shadow-neon: 
+    0 4px 16px rgba(0, 0, 0, 0.7),
+    0 0 20px rgba(6, 182, 212, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  
+  --shadow-neon-strong: 
+    0 8px 32px rgba(0, 0, 0, 0.8),
+    0 0 40px rgba(6, 182, 212, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+/* ========================================
+   LIGHT THEME OVERRIDE (Optional)
+   ======================================== */
+
+:root[data-theme='light'] {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8fafc;
+  --bg-tertiary: #f1f5f9;
+  --bg-alt: #e2e8f0;
+  
+  --surface: rgba(0, 0, 0, 0.02);
+  --surface-elevated: rgba(0, 0, 0, 0.04);
+  --surface-hover: rgba(0, 0, 0, 0.06);
+  
+  --panel: rgba(255, 255, 255, 0.9);
+  --panel-glass: rgba(255, 255, 255, 0.7);
+  --panel-border: rgba(6, 182, 212, 0.2);
+  
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-tertiary: #64748b;
+  --text-muted: #94a3b8;
+  --text-inverse: #f8fafc;
+  
+  --border-subtle: rgba(0, 0, 0, 0.06);
+  --border-default: rgba(0, 0, 0, 0.12);
+  --border-strong: rgba(0, 0, 0, 0.18);
+  
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.15);
+  
+  /* Neon effects are softer in light mode */
+  --neon-glow-md: 0 0 15px rgba(6, 182, 212, 0.3);
+  --glow-cyan: 0 0 20px rgba(6, 182, 212, 0.4);
+}
+
+/* ========================================
+   HIGH CONTRAST MODE (Accessibility)
+   ======================================== */
+
+:root[data-theme='high-contrast'] {
+  --bg-primary: #000000;
+  --text-primary: #ffffff;
+  --border-default: rgba(255, 255, 255, 0.3);
+  --neon-glow-md: 0 0 30px rgba(6, 182, 212, 1);
+  --status-danger: #ff0000;
+  --status-caution: #ffaa00;
+  --status-safe: #00ff00;
+}
+
+/* ========================================
+   TYPOGRAPHY SYSTEM
+   ======================================== */
+
+:root {
+  /* ===== FONT FAMILIES ===== */
+  --font-display: 'Inter', 'Orbitron', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'Fira Code', 'Courier New', monospace;
+  
+  /* ===== FONT SIZES ===== */
+  --text-xs: 0.75rem;      /* 12px */
+  --text-sm: 0.875rem;     /* 14px */
+  --text-base: 1rem;       /* 16px */
+  --text-lg: 1.125rem;     /* 18px */
+  --text-xl: 1.25rem;      /* 20px */
+  --text-2xl: 1.5rem;      /* 24px */
+  --text-3xl: 1.875rem;    /* 30px */
+  --text-4xl: 2.25rem;     /* 36px */
+  --text-5xl: 3rem;        /* 48px */
+  --text-6xl: 3.75rem;     /* 60px */
+  
+  /* ===== FONT WEIGHTS ===== */
+  --weight-light: 300;
+  --weight-normal: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-extrabold: 800;
+  --weight-black: 900;
+  
+  /* ===== LINE HEIGHTS ===== */
+  --leading-tight: 1.2;
+  --leading-snug: 1.4;
+  --leading-normal: 1.6;
+  --leading-relaxed: 1.8;
+  
+  /* ===== LETTER SPACING ===== */
+  --tracking-tight: -0.02em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.05em;
+  --tracking-wider: 0.1em;
+}
+
+/* ========================================
+   DESIGN STYLE - BASE ELEMENTS
+   ======================================== */
+
+body {
+  background: var(--bg-primary);
+  background-image: 
+    radial-gradient(at 20% 30%, rgba(6, 182, 212, 0.05) 0%, transparent 50%),
+    radial-gradient(at 80% 70%, rgba(139, 92, 246, 0.05) 0%, transparent 50%);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+}
+
+/* Neon Grid Background (Optional) */
+body.neon-grid {
+  background-image: 
+    linear-gradient(rgba(6, 182, 212, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(6, 182, 212, 0.03) 1px, transparent 1px),
+    radial-gradient(at 20% 30%, rgba(6, 182, 212, 0.05) 0%, transparent 50%);
+  background-size: 40px 40px, 40px 40px, 100% 100%;
+}
+
+/* ========================================
+   GLASSMORPHISM COMPONENTS
+   ======================================== */
+
+.glass {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+}
+
+.glass-strong {
+  background: rgba(15, 20, 25, 0.8);
+  -webkit-backdrop-filter: var(--glass-blur-strong);
+  backdrop-filter: var(--glass-blur-strong);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* ========================================
+   NEON CARD STYLES
+   ======================================== */
+
+.card-neon {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  box-shadow: 
+    var(--shadow-lg),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  position: relative;
+  overflow: hidden;
+}
+
+.card-neon::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--neon-gradient);
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+
+.card-neon:hover::before {
+  opacity: 1;
+}
+
+/* Neon Border Card */
+.card-neon-border {
+  background: var(--panel);
+  border: 1px solid var(--border-neon);
+  box-shadow: 
+    var(--shadow-md),
+    var(--neon-glow-sm);
+}
+
+.card-neon-border:hover {
+  border-color: var(--border-neon-bright);
+  box-shadow: 
+    var(--shadow-lg),
+    var(--neon-glow-md);
+}
+
+/* ========================================
+   BUTTON VARIANTS (NEON STYLE)
+   ======================================== */
+
+/* Primary Neon Button */
+.btn-neon {
+  background: var(--neon-gradient);
+  color: white;
+  border: none;
+  box-shadow: 
+    var(--shadow-md),
+    var(--neon-glow-sm);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-neon::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transform: translateX(-100%);
+  transition: transform 600ms ease;
+}
+
+.btn-neon:hover {
+  box-shadow: 
+    var(--shadow-lg),
+    var(--neon-glow-md);
+}
+
+.btn-neon:hover::before {
+  transform: translateX(100%);
+}
+
+/* Outline Neon Button */
+.btn-outline-neon {
+  background: transparent;
+  color: var(--text-neon);
+  border: 2px solid var(--border-neon);
+  box-shadow: var(--neon-glow-sm);
+}
+
+.btn-outline-neon:hover {
+  background: rgba(6, 182, 212, 0.1);
+  border-color: var(--border-neon-bright);
+  box-shadow: var(--neon-glow-md);
+}
+
+/* Ghost Neon Button */
+.btn-ghost-neon {
+  background: transparent;
+  color: var(--text-neon);
+  border: none;
+}
+
+.btn-ghost-neon:hover {
+  background: rgba(6, 182, 212, 0.1);
+  box-shadow: var(--neon-glow-sm);
+}
+
+/* ========================================
+   STATUS BADGE SYSTEM
+   ======================================== */
+
+.badge-neon {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wider);
+  border: 1px solid;
+}
+
+/* SAFE Badge */
+.badge-safe {
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--status-safe);
+  border-color: rgba(16, 185, 129, 0.3);
+  box-shadow: var(--glow-safe);
+}
+
+/* CAUTION Badge */
+.badge-caution {
+  background: rgba(245, 158, 11, 0.1);
+  color: var(--status-caution);
+  border-color: rgba(245, 158, 11, 0.3);
+  box-shadow: var(--glow-caution);
+}
+
+/* CRITICAL Badge */
+.badge-critical {
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--status-danger);
+  border-color: rgba(239, 68, 68, 0.3);
+  box-shadow: var(--glow-danger);
+}
+
+/* ========================================
+   ALERT BANNER VARIANTS
+   ======================================== */
+
+.alert-neon {
+  padding: 16px 20px;
+  border-radius: 12px;
+  border: 1px solid;
+  box-shadow: var(--shadow-lg);
+}
+
+.alert-danger {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.2), rgba(220, 38, 38, 0.15));
+  border-color: rgba(239, 68, 68, 0.4);
+  color: #fecaca;
+  box-shadow: var(--shadow-lg), var(--glow-danger);
+}
+
+.alert-caution {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(217, 119, 6, 0.15));
+  border-color: rgba(245, 158, 11, 0.4);
+  color: #fde68a;
+  box-shadow: var(--shadow-lg), var(--glow-caution);
+}
+
+.alert-info {
+  background: linear-gradient(135deg, rgba(6, 182, 212, 0.2), rgba(8, 145, 178, 0.15));
+  border-color: rgba(6, 182, 212, 0.4);
+  color: #a5f3fc;
+  box-shadow: var(--shadow-lg), var(--glow-cyan);
+}
+
+/* ========================================
+   NEON DIVIDERS
+   ======================================== */
+
+.divider-neon {
+  height: 1px;
+  background: var(--neon-gradient);
+  opacity: 0.3;
+  box-shadow: var(--neon-glow-sm);
+}
+
+.divider-neon-vertical {
+  width: 1px;
+  background: var(--neon-gradient-vertical);
+  opacity: 0.3;
+  box-shadow: var(--neon-glow-sm);
+}
+
+/* ========================================
+   NEON TEXT EFFECTS
+   ======================================== */
+
+.text-neon {
+  color: var(--text-neon);
+  text-shadow: var(--neon-glow-sm);
+}
+
+.text-neon-bright {
+  color: var(--text-neon-bright);
+  text-shadow: var(--neon-glow-md);
+}
+
+.text-gradient-neon {
+  background: var(--neon-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.heading-neon {
+  font-family: var(--font-display);
+  font-weight: var(--weight-extrabold);
+  letter-spacing: var(--tracking-tight);
+  background: var(--neon-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(var(--neon-glow-sm));
+}
+
+/* ========================================
+   API-REACTIVE COLOR LOGIC
+   Apply these classes dynamically via JS based on data
+   ======================================== */
+
+/* Pollution > 70 → Red Neon Glow */
+.danger-glow {
+  border-color: rgba(239, 68, 68, 0.5) !important;
+  box-shadow: 
+    var(--shadow-md),
+    var(--glow-danger) !important;
+}
+
+/* Pollution 40-70 → Orange Neon Glow */
+.caution-glow {
+  border-color: rgba(245, 158, 11, 0.5) !important;
+  box-shadow: 
+    var(--shadow-md),
+    var(--glow-caution) !important;
+}
+
+/* Pollution < 40 → Cyan/Green Neon Glow */
+.safe-glow {
+  border-color: rgba(16, 185, 129, 0.5) !important;
+  box-shadow: 
+    var(--shadow-md),
+    var(--glow-safe) !important;
+}
+
+/* Water < 30 → Amber Glow */
+.water-low-glow {
+  border-color: rgba(245, 158, 11, 0.5) !important;
+  box-shadow: 
+    var(--shadow-md),
+    0 0 30px rgba(245, 158, 11, 0.6) !important;
+}
+
+/* ========================================
+   SPACING SCALE
+   ======================================== */
+
+:root {
+  --space-0: 0;
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+  --space-16: 4rem;     /* 64px */
+  --space-20: 5rem;     /* 80px */
+}
+
+/* ========================================
+   GRID LAYOUT RULES
+   ======================================== */
+
+.grid-dashboard {
+  display: grid;
+  grid-template-columns: 320px 1fr 400px;
+  gap: var(--space-6);
+  padding: var(--space-6);
+}
+
+@media (max-width: 1280px) {
+  .grid-dashboard {
+    grid-template-columns: 280px 1fr 360px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .grid-dashboard {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ========================================
+   UTILITY CLASSES
+   ======================================== */
+
+.blur-bg { -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.blur-strong { -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+.neon-border { border: 1px solid var(--border-neon); }
+.neon-glow { box-shadow: var(--neon-glow-md); }
+.text-glow { text-shadow: var(--neon-glow-sm); }
